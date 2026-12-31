@@ -23,14 +23,13 @@ namespace AiAssistant
 
         private void LoadSettings()
         {
-            if (_settings.ApiProvider == ApiProvider.Azure)
+            ApiProviderComboBox.SelectedIndex = _settings.ApiProvider switch
             {
-                ApiProviderComboBox.SelectedIndex = 1;
-            }
-            else
-            {
-                ApiProviderComboBox.SelectedIndex = 0;
-            }
+                ApiProvider.OpenAI => 0,
+                ApiProvider.Azure => 1,
+                ApiProvider.DeepSeek => 2,
+                _ => 0,
+            };
 
             if (!string.IsNullOrEmpty(_settings.OpenAIApiKey))
             {
@@ -44,6 +43,13 @@ namespace AiAssistant
                 AzureApiKeyBox.Password = _settings.AzureApiKey;
             }
             DeploymentNameTextBox.Text = _settings.DeploymentName;
+
+            if (!string.IsNullOrEmpty(_settings.DeepSeekApiKey))
+            {
+                DeepSeekApiKeyBox.Password = _settings.DeepSeekApiKey;
+            }
+            DeepSeekEndpointTextBox.Text = _settings.DeepSeekEndpoint;
+            DeepSeekModelTextBox.Text = _settings.DeepSeekModel;
 
             SystemMessageTextBox.Text = _settings.SystemChatMessage;
             UserMessageTextBox.Text = _settings.UserChatMessage;
@@ -61,28 +67,36 @@ namespace AiAssistant
 
         private void UpdateVisibility()
         {
-            if (ApiProviderComboBox.SelectedIndex == 0) // OpenAI
-            {
-                OpenAISettingsGroup.Visibility = Visibility.Visible;
-                AzureSettingsGroup.Visibility = Visibility.Collapsed;
-            }
-            else // Azure
-            {
-                OpenAISettingsGroup.Visibility = Visibility.Collapsed;
-                AzureSettingsGroup.Visibility = Visibility.Visible;
-            }
+            OpenAISettingsGroup.Visibility = ApiProviderComboBox.SelectedIndex == 0
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            AzureSettingsGroup.Visibility = ApiProviderComboBox.SelectedIndex == 1
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            DeepSeekSettingsGroup.Visibility = ApiProviderComboBox.SelectedIndex == 2
+                ? Visibility.Visible
+                : Visibility.Collapsed;
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                _settings.ApiProvider = ApiProviderComboBox.SelectedIndex == 0 ? ApiProvider.OpenAI : ApiProvider.Azure;
+                _settings.ApiProvider = ApiProviderComboBox.SelectedIndex switch
+                {
+                    0 => ApiProvider.OpenAI,
+                    1 => ApiProvider.Azure,
+                    2 => ApiProvider.DeepSeek,
+                    _ => throw new InvalidOperationException("Select an API provider."),
+                };
                 _settings.OpenAIApiKey = OpenAIApiKeyBox.Password;
                 _settings.Model = ModelTextBox.Text;
                 _settings.AzureEndpoint = AzureEndpointTextBox.Text;
                 _settings.AzureApiKey = AzureApiKeyBox.Password;
                 _settings.DeploymentName = DeploymentNameTextBox.Text;
+                _settings.DeepSeekApiKey = DeepSeekApiKeyBox.Password;
+                _settings.DeepSeekEndpoint = DeepSeekEndpointTextBox.Text;
+                _settings.DeepSeekModel = DeepSeekModelTextBox.Text;
                 _settings.SystemChatMessage = SystemMessageTextBox.Text;
                 _settings.UserChatMessage = UserMessageTextBox.Text;
 

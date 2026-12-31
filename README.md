@@ -1,27 +1,28 @@
 # AI Assistant
 
-A Windows WPF application that provides AI-powered text polishing using OpenAI or Azure OpenAI services.
+A Windows WPF application that provides AI-powered text polishing using OpenAI, Azure OpenAI, or DeepSeek.
 
 ## Features
 
 - **Global Hotkey (Ctrl+Win+A)**: Select text in any application and press the hotkey to automatically polish and replace it with AI-enhanced version
 - **System Tray Integration**: Runs minimized in the system tray for easy access
 - **Secure Settings Storage**: API keys are encrypted and stored securely using Windows Data Protection API
-- **Dual Provider Support**: Works with both OpenAI and Azure OpenAI services
+- **Multiple Provider Support**: Works with OpenAI, Azure OpenAI, and DeepSeek
 
 ## Requirements
 
 - Windows OS
-- .NET 8.0
-- OpenAI API key OR Azure OpenAI service credentials
+- .NET 11.0
+- OpenAI, Azure OpenAI, or DeepSeek API credentials
 
 ## Setup
 
 1. Build and run the application
 2. On first launch, you'll be prompted to configure your API settings
 3. Choose your provider:
-   - **OpenAI**: Enter your API key and model name (e.g., gpt-4, gpt-3.5-turbo)
+   - **OpenAI**: Enter your API key and model name
    - **Azure OpenAI**: Enter your Azure endpoint, API key, and deployment name
+   - **DeepSeek**: Enter your API key; the default model is `deepseek-flash` and the default endpoint is `https://api.deepseek.com`
 
 ## Usage
 

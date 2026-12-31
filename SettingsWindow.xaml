@@ -32,6 +32,7 @@
    Margin="0,0,0,15">
                     <ComboBoxItem Content="OpenAI" Tag="OpenAI"/>
                     <ComboBoxItem Content="Azure OpenAI" Tag="Azure"/>
+                    <ComboBoxItem Content="DeepSeek" Tag="DeepSeek"/>
                 </ComboBox>
 
                 <!-- OpenAI Settings -->
@@ -67,6 +68,23 @@
                         <TextBlock Text="(The name of your Azure OpenAI deployment)" 
      FontSize="11" 
 Foreground="Gray"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- DeepSeek Settings -->
+                <GroupBox x:Name="DeepSeekSettingsGroup" Header="DeepSeek Settings" Padding="10" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="API Key:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="DeepSeekApiKeyBox" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Model:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="DeepSeekModelTextBox" Text="deepseek-flash" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Endpoint:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="DeepSeekEndpointTextBox" Text="https://api.deepseek.com" Margin="0,0,0,5"/>
+                        <TextBlock Text="(Optional; defaults to https://api.deepseek.com)"
+                                   FontSize="11"
+                                   Foreground="Gray"/>
                     </StackPanel>
                 </GroupBox>
 

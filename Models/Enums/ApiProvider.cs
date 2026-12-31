@@ -4,5 +4,6 @@ namespace AiAssistant.Models.Enums
     {
         OpenAI,
         Azure,
+        DeepSeek,
     }
 }

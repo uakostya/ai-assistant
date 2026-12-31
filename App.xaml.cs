@@ -46,7 +46,8 @@ namespace AiAssistant
             System.Windows.Interop.HwndSource.FromHwnd(handle)?.AddHook(HwndHook);
 
             if (string.IsNullOrWhiteSpace(_settings.OpenAIApiKey) &&
-                string.IsNullOrWhiteSpace(_settings.AzureApiKey))
+                string.IsNullOrWhiteSpace(_settings.AzureApiKey) &&
+                string.IsNullOrWhiteSpace(_settings.DeepSeekApiKey))
             {
                 var result = MessageBox.Show(
                     "Welcome to AI Assistant!\n\nWould you like to configure your API settings now?",
